@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at top left, #1a1a2e, #0d0d0d 70%);
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background-color: #121212;
+      border-bottom: 1px solid #222;
+    }
+
+    header h2 {
+      color: #4db5ff;
+      margin: 0;
+    }
+
+    nav {
+        flex: 2;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    nav a {
+      color: #ccc;
+      text-decoration: none;
+      font-size: 19px;
+      padding: 8px 16px;
+      border-radius: 6px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    nav a i{
+        font-size: 20px;
+        color: #fff;
+        transition: color 0.3s;
+    }
+
+    nav a i:hover {
+  color: #fff; 
+   }
+    nav a:hover {
+  background: #1a1a2e; /* hover effect */
+  color: #fff;
+}
+
+    nav a.active {
+      color: #4db5ff;
+      background: #3868af; 
+  color: #fff;
+  font-weight: 600;
+    }
+
+
+    .nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 18px;
+  padding: 8px 14px;
+  border-radius: 6px;
+}
+
+.nav-links a.active {
+  background: #0d47a1;
+  color: #fff;
+  font-weight: 600;
+}
+
+.profile-icon a i {
+  font-size: 22px;
+  color: #ccc;
+  transition: color 0.3s;
+}
+
+.profile-icon a i:hover {
+    /* background: #0d47a1; */
+  color: #fff;
+}
+
+    .container {
+      display: flex;
+      padding: 20px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 200px;
+      padding: 15px;
+      background: #121212;
+      border-radius: 8px;
+      margin-right: 20px;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar ul li {
+      margin: 15px 0;
+    }
+
+    .sidebar ul li a {
+      text-decoration: none;
+      color: #ccc;
+    }
+
+    .sidebar ul li a:hover {
+      color: #fff;
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+    }
+
+    .welcome {
+      font-size: 30px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    /* Fade-in effect */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-delay {
+  opacity: 0;
+  animation: fadeIn 1s ease forwards;
+  animation-delay: 0.5s; /* delay of 2 seconds */
+}
+
+.fade-in-delay2 {
+  opacity: 0;
+  animation: fadeIn 1s ease forwards;
+  animation-delay: 0.8s; /* appears 1 sec after welcome text */
+}
+
+.subtext {
+  font-size: 16px;
+  color: #ccc;
+}
+
+
+    .progress-bar {
+      width: 100%;
+      background: #222;
+      border-radius: 10px;
+      height: 8px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .progress {
+      width: 60%;
+      height: 100%;
+      background: #4db5ff;
+    }
+
+    .quizzes {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .quiz-card {
+      background: #121212;
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    .quiz-card h3 {
+      margin-top: 0;
+    }
+
+    .quiz-card h3 i {
+        margin-right: 20px;
+        color: #3f12d3; /* blue accent */
+    }
+
+    .quiz-card button {
+      margin-top: 10px;
+      padding: 8px 15px;
+      background: #0a5b95;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    /* Right Sidebar */
+    .rightbar {
+      width: 250px;
+      margin-left: 20px;
+      margin-top: 120px;
+    }
+
+    .stat-box, .badges, .leaderboard {
+      background: #121212;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box p strong {
+        font-weight: 700;   /* makes it bold */
+        font-size: 22px;    /* bigger text */
+        color: #196da9;        /* bright white */
+    }
+
+    .level-badge {
+  display: inline-block;
+  background: #264154;   /* light blue background */
+  color: #fff;           /* white text */
+  font-weight: 600;
+  padding: 6px 12px;     /* space inside */
+  border-radius: 20px;   /* pill shape */
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+
+    .leaderboard ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .leaderboard ul li {
+      display: flex;
+      justify-content: space-between;
+      margin: 8px 0;
+    }
+
+    .leaderboard ul li span {
+      color: #4db5ff;
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+  <header>
+    <h2>Learn<span style="color:#fff;">Vista</span></h2>
+    <nav>
+      <a href="../studentdashboard2/index.html" class="active">Home</a>
+      <a href="../studentdashboard2.2/index.html">Dashboard</a>
+      <a href="../studentdashboard2.2/index.html">Quizzes</a>
+      <a href="../studentdashboard2.2/index.html">Progress</a>
+    </nav>
+    <div class="profile-icon">
+        <a href="#"><i class="fas fa-user-circle"></i></a>
+      </div>
+  </header>
+
+  <div class="container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <ul>
+        <li><a href="../studentdashboard2.2/index.html">📘 Quizzes</a></li>
+        <li><a href="#">📊 Progress</a></li>
+        <li><a href="#">🏆 Rewards / Points</a></li>
+        <li><a href="#">⚙ Settings</a></li>
+        <li><a href="#">👤 Profile</a></li>
+      </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+        <div class="welcome fade-in-delay">Welcome back !</div>
+        <p class="subtext fade-in-delay2">Ready to learn and play smart?</p>        
+
+      <div class="progress-bar"><div class="progress"></div></div>
+
+      <h3>Available Quizzes</h3>
+      <div class="quizzes">
+        <div class="quiz-card">
+            <h3 class="math"><i class="fas fa-square-root-alt"></i> Mathematics</h3>
+            <p>Test your skills with algebra and geometry quizzes.</p>
+            <a href="maths/MathematicsPage.html" target="_blank"><button>Start Quiz</button></a> 
+          </div>
+          
+          <div class="quiz-card">
+            <h3><i class="fas fa-atom"></i> Science</h3>
+            <p>Explore biology, chemistry, and physics with interactive quizzes.</p>
+            <a href="science/SciencePage.html" target="_blank"><button>Start Quiz</button></a>
+          </div>
+          
+          <div class="quiz-card">
+            <h3><i class="fas fa-book-open"></i> English</h3>
+            <p>Improve your grammar, vocabulary, and comprehension.</p>
+           <a href="English/EnglishPage.html" target="_blank"> <button>Start Quiz</button></a>
+          </div>
+          
+          <div class="quiz-card">
+            <h3><i class="fas fa-robot"></i> Technology</h3>
+            <p>Learn about computers, coding, and emerging technologies.</p>
+           <a href="technology/technology.html" target="_blank"> <button>Start Quiz</button></a>
+          </div>
+      </div>
+    </div>
+
+    <!-- Right Sidebar -->
+    <div class="rightbar">
+      <div class="stat-box">
+        <h3>Your Stats</h3>
+        <p><strong>1250 XP</strong></p>
+        <p class="level-badge">Level 5: Explorer</p>
+      </div>
+      <div class="badges">
+        <h3>Badges Earned</h3>
+        <p>🏅 Math Master</p>
+        <p>🔬 Science Explorer</p>
+        <p>📖 Reading Champion</p>
+        <p>🤖 Techie</p>
+      </div>
+      <div class="leaderboard">
+        <h3>Leaderboard</h3>
+        <ul>
+          <li>1. Nandini <span>1820 XP</span></li>
+          <li>2. Harshit<span>1540 XP</span></li>
+          <li>3. Subu <span>1250 XP</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

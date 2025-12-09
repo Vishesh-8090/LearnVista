@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>LearnVista - Mathematics</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            margin: 0;
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at top left, #1a1a2e, #0d0d0d 70%);
+      color: #fff;
+      min-height: 100vh;
+        }
+
+        header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background-color: #121212;
+      border-bottom: 1px solid #222;
+    }
+
+    header h2 {
+      color: #4db5ff;
+      margin: 0;
+    }
+
+        nav {
+        flex: 2;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    nav a {
+      color: #ccc;
+      text-decoration: none;
+      font-size: 19px;
+      padding: 8px 16px;
+      border-radius: 6px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    nav a i{
+        font-size: 20px;
+        color: #fff;
+        transition: color 0.3s;
+    }
+
+    nav a i:hover {
+  color: #fff; 
+   }
+    nav a:hover {
+  background: #1a1a2e; /* hover effect */
+  color: #fff;
+}
+
+nav a.active {
+      color: #4db5ff;
+      background: #3868af; 
+  color: #fff;
+  font-weight: 600;
+    }
+
+        .profile-icon a i{
+            font-style: 22px;
+            color: #ccc;
+            transition: color 0.3;
+        }
+
+        .profile-icon a i:hover{
+            color: #fff;
+        }
+
+        .container {
+            padding: 2rem;
+        }
+
+        .hero-section{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+            gap: 2rem;
+        }
+
+        .con-text{
+            flex: 1;
+        }
+
+        .head{
+            font-weight: 750;
+            font-size: 50px;
+        }
+
+        .banner{
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .banner img{
+            max-width: 35%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: #1f1f1f;
+            padding: 1rem;
+            border-radius: 10px;
+        }
+
+        .card h2 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .card h2 i {
+            margin-right: 0.5rem;
+            color: #3b82f6;
+        }
+
+        .quiz {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .difficulty {
+            padding: 0.2rem 0.5rem;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .difficulty.easy {
+            background-color: #22c55e;
+            color: white;
+        }
+
+        .difficulty.medium {
+            background-color: #f59e0b;
+            color: white;
+        }
+
+        .difficulty.hard {
+            background-color: #ef4444;
+            color: white;
+        }
+
+        .quiz button {
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .quiz button:hover {
+            background-color: #2563eb;
+        }
+
+        .progress-card {
+            background-color: #1f1f1f;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .progress-circle {
+            background: conic-gradient(#3b82f6 0% 40%, #333 40% 100%);
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin: 1rem auto;
+            color: #ffffff;
+        }
+
+        .badges-card {
+            background-color: #1f1f1f;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .badges-card h2 {
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: #3b82f6;
+        }
+
+        .badges-card ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .badges-card li {
+            display: flex;
+            align-items: center;
+            background-color: #272727;
+            padding: 1rem;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+
+        .badges-card li:hover {
+            background-color: #3b3b3b;
+        }
+
+        .stats-card {
+            background-color: #1f1f1f;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        .stats-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #3b82f6;
+        }
+
+        .stats-card .stat {
+            background-color: #272727;
+            margin: 0.75rem 0;
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+
+        .stats-card .stat:hover {
+            background-color: #3b3b3b;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h2>Learn<span style="color: #fff;">Vista</span></h2>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Quizzes</a>
+            <a href="#">Progress</a>
+            <a href="#">Logout</a>
+        </nav>
+        <div class="profile-icon">
+            <a href="#"><i class="fas fa-user-circle"></i></a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="hero-section">
+            <div class="con-text">
+                <h1 class="head">Mathematics</h1>
+                <p>Practice Arithmetic, Algebra, Symmetry, and Geometry with interactive quizzes.</p>
+            </div>
+
+            <div class="banner">
+                <img src="img/WhatsApp Image 2025-09-12 at 15.55.38_71b7bd78.jpg" alt="Math Banner" />
+            </div>
+        </div>
+
+        <div class="grid">
+            <!-- Chapter 1 -->
+            <div class="card">
+                <h2><i class="fas fa-calculator"></i> Arithmetic</h2>
+                <div class="quiz">
+                    <span>Addition & Subtraction</span>
+                    <span class="difficulty easy">Easy</span>
+                    <button>Start Quiz</button>
+                </div>
+                <div class="quiz">
+                    <span>Multiplication & Division</span>
+                    <span class="difficulty medium">Medium</span>
+                    <a href="Math-game/index4.html"><button>Start Quiz</button></a>
+                </div>
+                <div class="quiz">
+                    <span>Fractions & Decimals</span>
+                    <span class="difficulty hard">Hard</span>
+                    <a href="hard/index.html"><button>Start Quiz</button></a>
+                </div>
+            </div>
+
+            <!-- Chapter 2 -->
+            <div class="card">
+                <h2><i class="fas fa-square-root-alt"></i> Algebra</h2>
+                <div class="quiz">
+                    <span>Simple Expressions</span>
+                    <span class="difficulty easy">Easy</span>
+                    <button>Start Quiz</button>
+                </div>
+                <div class="quiz">
+                    <span>Equations</span>
+                    <span class="difficulty medium">Medium</span>
+                    <a href="Math-game/index.html"><button>Start Quiz</button></a>
+                </div>
+                <div class="quiz">
+                    <span>Word Problems</span>
+                    <span class="difficulty hard">Hard</span>
+                    <a href="hard/index2.html"><button>Start Quiz</button></a>
+                </div>
+            </div>
+
+            <!-- Progress -->
+            <div class="progress-card">
+                <h2>Subject Progress</h2>
+                <div class="progress-circle">40%</div>
+                <p>Complete</p>
+            </div>
+
+            <!-- Chapter 3 -->
+            <div class="card">
+                <h2><i class="fas fa-shapes"></i> Symmetry</h2>
+                <div class="quiz">
+                    <span>Line Symmetry</span>
+                    <span class="difficulty easy">Easy</span>
+                    <a href="easy/symmetery.html"><button>Start Quiz</button></a>
+                </div>
+                <div class="quiz">
+                    <span>Rotational Symmetry</span>
+                    <span class="difficulty medium">Medium</span>
+                    <a href="Math-game/index3.html"><button>Start Quiz</button></a>
+                </div>
+                <div class="quiz">
+                    <span>Complex Figures</span>
+                    <span class="difficulty hard">Hard</span>
+                    <a href="hard/index3.html"><button>Start Quiz</button></a>
+                </div>
+            </div>
+
+            <!-- Chapter 4 -->
+            <div class="card">
+                <h2><i class="fas fa-ruler-combined"></i> Perimeters & Area</h2>
+                <div class="quiz">
+                    <span>Squares & Rectangles</span>
+                    <span class="difficulty easy">Easy</span>
+                    <a href="easy/symmetery.html"><button>Start Quiz</button></a>
+                </div>
+                <div class="quiz">
+                    <span>Triangles & Circles</span>
+                    <span class="difficulty medium">Medium</span>
+                    <a href="Math-game/index2.html"><button>Start Quiz</button></a>
+                </div>
+                <div class="quiz">
+                    <span>Complex Shapes</span>
+                    <span class="difficulty hard">Hard</span>
+                    <a href="hard/index4.html"><button>Start Quiz</button></a>
+                </div>
+            </div>
+
+            <!-- Badges -->
+            <div class="badges-card">
+                <h2>Badges Earned</h2>
+                <ul>
+                    <li>🏆 Arithmetic Ace - Mastered arithmetic quizzes</li>
+                    <li>🎖️ Algebra Pro - Solved equations like a champ</li>
+                    <li>📐 Geometry Star - Scored high in perimeter & area</li>
+                </ul>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-card">
+                <h2>Your Stats</h2>
+                <div class="stat">✅ Average Score: 82%</div>
+                <div class="stat">📚 Quizzes Completed: 7</div>
+                <div class="stat">⏱️ Time Spent: 10h</div>
+                <div class="stat">🏅 Badges Earned: 3</div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="teacher.js"></script>
+  <link rel="stylesheet" href="teacher.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="nav-center">
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#" class="active">Dashboard</a></li>
+        <li><a href="TeacherDashBoard2/index.html">Students</a></li>
+        <li><a href="#">Analytics</a></li>
+        <li><a href="#">Logout</a></li>
+      </ul>
+    </div>
+    <div class="nav-right">
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Profile" class="profile-icon">
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <ul>
+        <li><a href="#">Students List</a></li>
+        <li><a href="#">Analytics</a></li>
+        <li><a href="#">Quizzes</a></li>
+        <li><a href="#">Assignments</a></li>
+        <li><a href="#">Messages</a></li>
+        <li><a href="#">Settings</a></li>
+      </ul>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+      <div class="welcome card">
+        <h3>Welcome, Teacher Sarah!</h3>
+        <p>Track your students’ progress and learning outcomes.</p>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats">
+        <div class="card"><h2>32</h2><p>Students Enrolled</p></div>
+        <div class="card"><h2>78%</h2><p>Average Performance</p></div>
+        <div class="card"><h2>124</h2><p>Quizzes Completed</p></div>
+        <div class="card"><h2>28</h2><p>Active Students</p></div>
+      </div>
+
+      <!-- Charts -->
+      <div class="charts">
+        <div class="card small-chart">
+          <h3>Subject-wise Scores</h3>
+          <canvas id="subjectChart"></canvas>
+        </div>
+        <div class="card small-chart">
+          <h3>Student Engagement</h3>
+          <canvas id="engagementChart"></canvas>
+        </div>
+        <div class="card tiny-chart">
+          <h3>Quiz Completion Rate</h3>
+          <canvas id="quizChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-section card">
+        <h3>Recent Students Activity</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th><th>Class</th><th>Quizzes</th><th>Score</th><th>Last Active</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Emily Johnson</td><td>Grade 8</td><td>12</td><td>92%</td><td>Today</td>
+              <td><button class="btn">View</button></td>
+            </tr>
+            <tr>
+              <td>Michael Brown</td><td>Grade 8</td><td>11</td><td>88%</td><td>Today</td>
+              <td><button class="btn">View</button></td>
+            </tr>
+            <tr>
+              <td>Sophia Williams</td><td>Grade 10</td><td>10</td><td>79%</td><td>Yesterday</td>
+              <td><button class="btn">View</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Bottom -->
+      <div class="bottom-section">
+        <div class="bottom-card card">
+          <h3>Top Performers</h3>
+          <p>1. Emily Johnson - 92%</p>
+          <p>2. Michael Brown - 88%</p>
+          <p>3. Sophia Williams - 79%</p>
+        </div>
+        <div class="bottom-card card">
+          <h3>Needs Help</h3>
+          <p class="danger">1. Daniel Marti

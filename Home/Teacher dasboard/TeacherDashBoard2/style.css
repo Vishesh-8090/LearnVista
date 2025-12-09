@@ -1,0 +1,330 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #120223;
+    color: #fff;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1a1228;
+    padding: 10px 20px;
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: #00aaff;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+}
+
+.profile-circle {
+    width: 35px;
+    height: 35px;
+    background-color: #00aaff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.container {
+    padding: 20px;
+}
+
+.header-section h1 {
+    margin: 0;
+}
+
+.metrics {
+    display: flex;
+    gap: 20px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.metric-card {
+    background-color: #1f1f1f;
+    padding: 20px;
+    border-radius: 10px;
+    width: 200px;
+}
+
+.assign-button {
+    background-color: #00aaff;
+    border: none;
+    color: #53b7ec;
+    padding: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    height: fit-content;
+}
+
+.assign-button:hover {
+    background-color: #0088cc;
+}
+
+.student-breakdown {
+    margin-top: 20px;
+}
+
+.student-breakdown input {
+    padding: 10px;
+    margin-bottom: 10px;
+    width: 100%;
+    border-radius: 5px;
+    border: none;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th, table td {
+    text-align: left;
+    padding: 10px;
+}
+
+table tr:nth-child(even) {
+    background-color: #1f1f1f;
+}
+
+.status-good {
+    color: #4caf50;
+}
+
+.status-help {
+    color: #ff9800;
+}
+
+.status-critical {
+    color: #f44336;
+}
+
+.insights-activity {
+    display: flex;
+    gap: 40px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.class-insights, .recent-activity {
+    background-color: #1f1f1f;
+    padding: 20px;
+    border-radius: 10px;
+    flex: 1;
+    min-width: 300px;
+}
+
+.topic-performance {
+    margin-top: 20px;
+}
+
+.topics {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.topic-card {
+    background-color: #1f1f1f;
+    padding: 15px;
+    border-radius: 10px;
+    width: 150px;
+    text-align: center;
+}
+
+.language-switcher {
+    margin-top: 20px;
+}
+
+.language-switcher button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.language-switcher button:hover {
+    background-color: #333;
+}
+
+.upload-content {
+    margin-top: 30px;
+    padding: 20px;
+    border-top: 1px solid #ccc;
+}
+
+.upload-content h3 {
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input[type="text"],
+.form-group input[type="file"] {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+}
+
+.upload-content button {
+    background-color: #4CAF50;
+    color: rgb(222, 228, 234);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.upload-content button:hover {
+    background-color: #45a049;
+}
+
+#upload-preview {
+    margin-top: 15px;
+    background-color: #6f767a;
+    border: 1px solid #3e4446;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+#upload-preview h4 {
+    margin-bottom: 10px;
+    font-size: 1rem;
+    color: #555;
+}
+
+#video-preview p,
+#notes-preview p {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+#video-preview a {
+    text-decoration: none;
+    color: #007BFF;
+}
+
+#video-preview a:hover {
+    text-decoration: underline;
+}
+/* Modal styles */
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 1000; 
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto; 
+    background-color: rgba(23, 60, 66, 0.5); 
+}
+
+.modal-content {
+    background-color: #273c8f;
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 400px;
+}
+
+.close-btn {
+    float: right;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    color: red;
+}
+
+#assign-quiz-form .form-group {
+    margin-bottom: 15px;
+}
+
+#assign-quiz-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+#assign-quiz-form input,
+#assign-quiz-form textarea {
+    width: 100%;
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #4a6fe7;
+}
+
+#assign-quiz-form button {
+    background-color: #4CAF50;
+    color: rgb(221, 228, 235);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#assign-quiz-form button:hover {
+    background-color: #45a049;
+}
+.assign-new-quiz {
+    background-color: #1E90FF; /* Dodger Blue or any shade of blue you prefer */
+    color: white;
+    padding: 8px 16px; /* Smaller padding to reduce button size */
+    font-size: 14px; /* Smaller text */
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.assign-new-quiz:hover {
+    background-color: #1C86EE; /* Slightly darker blue on hover */
+}
+input#search-input {
+    font-weight: bold;
+}
+
+input#search-input::placeholder {
+    font-weight: normal;
+}
+
+/* For browsers that allow styling autocomplete suggestions */
+input#search-input::-webkit-autofill {
+    font-weight: bold;
+    background-color: #1E90FF !important;
+    color: white !important;
+}
+
+
+

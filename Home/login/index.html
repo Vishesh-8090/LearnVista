@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LearnVista - Login</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="container">
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="logo">
+        <i data-lucide="book-open" class="icon"></i>
+        <span>LearnVista</span>
+      </div>
+      <div class="links">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Contact Us</a>
+      </div>
+      <div class="actions">
+        <a href="../Registerr/index.html"><button class="btn">Register</button></a>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main">
+      <!-- Login Form -->
+      <div class="form-section">
+        <div class="welcome">
+          <h1>Welcome <span>Back!</span></h1>
+          <p>Login to continue your learning journey</p>
+        </div>
+        <form id="loginForm">
+          <div class="input-group">
+            <label>Email / Username</label>
+            <div class="input-wrapper">
+              <i data-lucide="user" class="icon"></i>
+              <input type="text" id="email" placeholder="Enter your email or username" required />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label>Password</label>
+            <div class="input-wrapper">
+              <i data-lucide="lock" class="icon"></i>
+              <input type="password" id="password" placeholder="Enter your password" required />
+              <button type="button" id="togglePassword" class="toggle-btn">
+                
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn w-full">Login</button>
+
+          <div class="text-center">
+            <a href="#">Forgot Password?</a>
+          </div>
+          <div class="text-center small">
+            New here? <a href="../Register/index.html" >Create an account</a>
+          </div>
+        </form>
+      </div>
+
+      <!-- Illustration Section -->
+      <div class="illustration">
+        <div class="illustration-box">
+          <h2>Educational Education</h2>
+          <p>Join thousands of learners on their educational journey</p>
+          <button class="btn orange">Start Now</button>
+          <div
+            class="illustration-img"
+            style="background-image: url('https://hebbkx1anhila5yf.public.blob.vercel-storage.com/animated%20image%20of%20ch-in4gcE3qbYdmraqFPwQLURGsAdFzFe.png');">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    lucide.createIcons(); 
+  </script>
+</body>
+</html>

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>LearnVista - Vibrant Quiz</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #f8fafc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .quiz-container {
+            perspective: 1200px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card {
+            width: 480px;
+            min-height: 500px;
+            background-color: #334155;
+            border-radius: 15px;
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.7);
+            transition: transform 0.8s ease;
+            transform-style: preserve-3d;
+            position: relative;
+            padding: 2rem;
+        }
+
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card .front,
+        .card .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .card .front {
+            background: #475569;
+            box-shadow: inset 0 0 20px rgba(96, 165, 250, 0.5);
+        }
+
+        .card .back {
+            background: #1e293b;
+            transform: rotateY(180deg);
+            box-shadow: inset 0 0 20px rgba(34, 197, 94, 0.5);
+        }
+
+        .question {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #e2e8f0;
+        }
+
+        .hint {
+            font-size: 1.05rem;
+            font-style: italic;
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: #64748b;
+            border-radius: 10px;
+            display: none;
+            color: #fde68a;
+            text-align: center;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hint-btn {
+            background-color: #f97316;
+            border: none;
+            padding: 0.65rem 1.5rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #ffffff;
+            cursor: pointer;
+            margin-bottom: 1rem;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .hint-btn:hover {
+            background-color: #ea580c;
+            transform: translateY(-2px);
+        }
+
+        .timer {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #fcd34d;
+            font-weight: 600;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            width: 100%;
+        }
+
+        .options button {
+            background-color: #3b82f6;
+            border: none;
+            color: white;
+            padding: 0.85rem 1.2rem;
+            border-radius: 10px;
+            font-size: 1.15rem;
+            font-weight: 500;
+            transition: background-color 0.3s, transform 0.2s;
+            cursor: pointer;
+        }
+
+        .options button:hover {
+            background-color: #2563eb;
+            transform: translateY(-3px);
+        }
+
+        .next-btn {
+            margin-top: 1.5rem;
+            background-color: #22c55e;
+            padding: 0.85rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.15rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .next-btn:hover {
+            background-color: #16a34a;
+            transform: translateY(-3px);
+        }
+
+        .feedback {
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-align: center;
+            color: #e2e8f0;
+        }
+
+        .feedback.correct {
+            color: #22c55e;
+        }
+
+        .feedback.incorrect {
+            color: #ef4444;
+        }
+
+        .completed {
+            text-align: center;
+        }
+
+        .completed h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: #3b82f6;
+        }
+
+        .completed p {
+            font-size: 1.4rem;
+            color: #cbd5e1;
+        }
+
+        /* Confetti */
+        .confetti {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background-color: red;
+            top: -10px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall 2s linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotateZ(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .card {
+                width: 90vw;
+                min-height: auto;
+                padding: 1.5rem;
+            }
+
+            .question {
+                font-size: 1.25rem;
+            }
+
+            .hint {
+                font-size: 1rem;
+            }
+
+            .options button,
+            .hint-btn,
+            .next-btn {
+                font-size: 1rem;
+                padding: 0.65rem 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="quiz-container">
+        <div class="card" id="quizCard">
+            <div class="front">
+                <div class="timer" id="timer">⏳ Time Left: 15s</div>
+                <div class="question" id="questionText">Question will appear here</div>
+                <button class="hint-btn" onclick="toggleHint()">Show Hint</button>
+                <div class="hint" id="hintText">Hint will appear here</div>
+                <div class="options" id="optionsContainer"></div>
+            </div>
+            <div class="back">
+                <div class="feedback" id="feedbackIcon">🎉 Well done! You got it absolutely right!</div>
+                <button class="next-btn" onclick="nextQuestion()">Next Question</button>
+            </div>
+        </div>
+        <div class="completed" id="completed" style="display: none;">
+            <h2><i class="fas fa-trophy"></i> Quiz Completed!</h2>
+            <p>🎉 Congratulations! You completed all questions.</p>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+    { 
+        text: "The perimeter of a square with side 5 cm is:", 
+        options: ["10 cm", "20 cm", "25 cm", "30 cm"], 
+        correct: 1, 
+        hint: "Perimeter of a square = 4 × side." 
+    },
+    { 
+        text: "Area of a rectangle with length 8 cm and breadth 4 cm is:", 
+        options: ["32 cm²", "24 cm²", "40 cm²", "16 cm²"], 
+        correct: 0, 
+        hint: "Area of rectangle = length × breadth." 
+    },
+    { 
+        text: "A triangle has base 6 cm and height 4 cm. Its area is:", 
+        options: ["24 cm²", "12 cm²", "18 cm²", "20 cm²"], 
+        correct: 1, 
+        hint: "Area of triangle = ½ × base × height." 
+    },
+    { 
+        text: "A circle has radius 7 cm. Its perimeter (circumference) is approximately:", 
+        options: ["22 cm", "44 cm", "14 cm", "77 cm"], 
+        correct: 1, 
+        hint: "Circumference = 2 × π × r (Take π ≈ 3.14)." 
+    },
+    { 
+        text: "Area of a square with side 10 cm is:", 
+        options: ["20 cm²", "40 cm²", "100 cm²", "200 cm²"], 
+        correct: 2, 
+        hint: "Area of square = side × side." 
+    },
+    { 
+        text: "The perimeter of a rectangle with length 12 cm and breadth 5 cm is:", 
+        options: ["17 cm", "24 cm", "30 cm", "34 cm"], 
+        correct: 3, 
+        hint: "Perimeter = 2 × (length + breadth)." 
+    }
+];
+
+        let currentIndex = 0;
+        const timePerQuestion = 15;
+        let timerInterval;
+        let timeLeft = timePerQuestion;
+
+        const card = document.getElementById('quizCard');
+        const timerDisplay = document.getElementById('timer');
+        const questionText = document.getElementById('questionText');
+        const hintText = document.getElementById('hintText');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const feedbackIcon = document.getElementById('feedbackIcon');
+        const completed = document.getElementById('completed');
+
+        function showQuestion() {
+            questionText.textContent = questions[currentIndex].text;
+            hintText.textContent = "💡 Hint: " + questions[currentIndex].hint;
+            hintText.style.display = 'none';
+            optionsContainer.innerHTML = '';
+            card.classList.remove('flipped');
+            timeLeft = timePerQuestion;
+            updateTimerDisplay();
+            startTimer();
+
+            questions[currentIndex].options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.textContent = option;
+                btn.onclick = () => selectAnswer(index);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function toggleHint() {
+            hintText.style.display = hintText.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function updateTimerDisplay() {
+            timerDisplay.textContent = `⏳ Time Left: ${timeLeft}s`;
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    feedbackIcon.textContent = "⏰ Time’s Up! Better luck next time!";
+                    feedbackIcon.classList.remove('correct');
+                    feedbackIcon.classList.add('incorrect');
+                    card.classList.add('flipped');
+                }
+            }, 1000);
+        }
+
+        function selectAnswer(selectedIndex) {
+            clearInterval(timerInterval);
+            const correctIndex = questions[currentIndex].correct;
+            if (selectedIndex === correctIndex) {
+                feedbackIcon.textContent = "🎉 Well done! You got it absolutely right!";
+                feedbackIcon.classList.remove('incorrect');
+                feedbackIcon.classList.add('correct');
+                triggerConfetti();
+            } else {
+                feedbackIcon.textContent = "❌ Oops! That’s not quite right, but keep trying!";
+                feedbackIcon.classList.remove('correct');
+                feedbackIcon.classList.add('incorrect');
+            }
+            card.classList.add('flipped');
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex < questions.length) {
+                showQuestion();
+            } else {
+                card.style.display = 'none';
+                completed.style.display = 'block';
+            }
+        }
+
+        function triggerConfetti() {
+            const colors = ['#f43f5e','#f59e0b','#22c55e','#3b82f6','#8b5cf6','#ec4899','#facc15','#10b981'];
+            for (let i = 0; i < 200; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                confetti.style.width = confetti.style.height = (Math.random() * 8 + 8) + 'px';
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 4000);
+            }
+        }
+
+        showQuestion();
+    </script>
+</body>
+
+</html>

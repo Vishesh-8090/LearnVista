@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Materials Around Us Quiz Tic Tac Toe</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0d0d0d;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      width: 100%;
+      background: #1a1a1a;
+      border-bottom: 2px solid #3b82f6;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #3b82f6;
+    }
+    header nav a {
+      color: #fff;
+      margin: 0 1rem;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    header nav a:hover {
+      color: #3b82f6;
+    }
+    .profile {
+      font-size: 1.8rem;
+      color: #3b82f6;
+      cursor: pointer;
+    }
+
+    .game-title {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .game-title h1 {
+      color: #3b82f6;
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+    .game-title p {
+      color: #ccc;
+      font-size: 1.1rem;
+    }
+
+    .rules {
+      max-width: 700px;
+      background: #1f1f1f;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      user-select: none;
+    }
+    .rules h2 {
+      color: #3b82f6;
+      margin-bottom: 0.5rem;
+    }
+    .rules ul {
+      padding-left: 1.25rem;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(3, 120px);
+      grid-template-rows: repeat(3, 120px);
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 1rem;
+      user-select: none;
+    }
+    .cell {
+      background: #1f1f1f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      font-size: 3rem;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.3s;
+      color: #3b82f6;
+      font-weight: 700;
+    }
+    .cell:hover {
+      background: #2b2b2b;
+    }
+    .cell.disabled {
+      background: #333333;
+      cursor: not-allowed;
+      color: #888888;
+    }
+
+    /* Tooltip */
+    .tooltip {
+      position: absolute;
+      top: -50px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #333;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      user-select: text;
+      max-width: 200px;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      z-index: 5;
+    }
+    .cell:hover .tooltip {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+    .modal.active {
+      display: flex;
+    }
+    .modal-content {
+      background: #1f1f1f;
+      padding: 2rem;
+      border-radius: 10px;
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+      color: #eee;
+      user-select: none;
+    }
+    .modal-content h3 {
+      margin-bottom: 1rem;
+      color: #3b82f6;
+      font-weight: 600;
+    }
+    .modal-content p {
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+      font-size: 1.1rem;
+    }
+    input[type="text"] {
+      width: 75%;
+      padding: 0.5rem;
+      font-size: 1.1rem;
+      border: 2px solid #3b82f6;
+      border-radius: 6px;
+      background: #111;
+      color: #eee;
+      outline: none;
+      margin-bottom: 1rem;
+      user-select: text;
+    }
+    input[type="text"]:focus {
+      border-color: #60a5fa;
+      box-shadow: 0 0 10px #3b82f6;
+    }
+    button {
+      cursor: pointer;
+      user-select: none;
+      background-color: #3b82f6;
+      border: none;
+      padding: 0.5rem 1.5rem;
+      border-radius: 6px;
+      color: white;
+      font-size: 1rem;
+      transition: background-color 0.3s;
+      margin: 0 0.5rem;
+    }
+    button:hover:not(:disabled) {
+      background-color: #60a5fa;
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    #closeModal {
+      background: #ef4444;
+    }
+    #closeModal:hover:not(:disabled) {
+      background: #f87171;
+    }
+
+    /* Submit button */
+    #submitGame {
+      background-color: #10b981;
+      padding: 0.7rem 2rem;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.3s;
+    }
+    #submitGame:disabled {
+      background-color: #116644;
+      cursor: not-allowed;
+    }
+    #submitGame:hover:not(:disabled) {
+      background-color: #34d399;
+    }
+
+    /* Status message */
+    #statusMessage {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      min-height: 24px;
+      color: #facc15;
+      user-select: none;
+    }
+
+    .score-display {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+    .score-item {
+      background: #1f1f1f;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      border: 2px solid #3b82f6;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">LearnVista</div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Quizzes</a>
+      <a href="#">Progress</a>
+    </nav>
+    <div class="profile"><i class="fas fa-user-circle"></i></div>
+  </header>
+
+  <div class="game-title">
+    <h1><i class="fas fa-cube"></i> Internet & Its Uses</h1>
+    <p>Class 6 Technology - Quiz Tic Tac Toe</p>
+  </div>
+
+  <section class="rules" aria-label="Game Rules">
+    <h2>📜 How to Play Materials Quiz Tic Tac Toe</h2>
+    <ul>
+      <li>Hover over a cell to preview a question about materials and their properties.</li>
+      <li>Click a cell to answer the science question about materials around us.</li>
+      <li>Answer correctly to mark your X in that cell.</li>
+      <li>Computer marks O in a random empty cell after your correct answer.</li>
+      <li>Answer wrong, and the cell gets disabled - you can't use it again.</li>
+      <li>Get 3 X's or O's in a row (horizontal, vertical, or diagonal) to win!</li>
+      <li>Submit your results when the game ends to track your progress.</li>
+    </ul>
+  </section>
+
+  <div class="score-display">
+    <div class="score-item">
+      <i class="fas fa-check-circle"></i> Correct: <span id="correctCount">0</span>
+    </div>
+    <div class="score-item">
+      <i class="fas fa-times-circle"></i> Wrong: <span id="wrongCount">0</span>
+    </div>
+  </div>
+
+  <div class="board" role="grid" aria-label="Tic Tac Toe Board"></div>
+
+  <div id="statusMessage" aria-live="polite">Your turn! Hover over a cell to preview a question.</div>
+
+  <button id="submitGame" disabled>Submit Game & Go to Dashboard</button>
+
+  <!-- Modal for questions -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+    <div class="modal-content">
+      <h3 id="modalTitle">Materials Quiz Question</h3>
+      <p id="modalDesc"></p>
+      <input type="text" id="answerInput" placeholder="Enter your answer" aria-label="Answer input" autocomplete="off" />
+      <div>
+        <button id="submitAnswer">Submit Answer</button>
+        <button id="closeModal">Cancel</button>
+      </div>
+      <p id="answerFeedback" style="margin-top:0.8rem; font-weight:600;"></p>
+    </div>
+  </div>
+
+  <script>
+    // --- Class 6 Computers: Internet & Its Uses Questions ---
+  const questionsPool = [
+    // Basics
+    { q: "What does WWW stand for?", a: "world wide web" },
+    { q: "What does URL stand for?", a: "uniform resource locator" },
+    { q: "What does HTTP stand for?", a: "hypertext transfer protocol" },
+    { q: "The Internet connects millions of ______ worldwide.", a: "computers" },
+
+    // Uses of Internet
+    { q: "Name one use of Internet in education.", a: "online learning" },
+    { q: "Name one use of Internet in communication.", a: "email" },
+    { q: "Name one use of Internet in shopping.", a: "online shopping" },
+    { q: "Name one use of Internet in banking.", a: "online transactions" },
+
+    // Tools & Services
+    { q: "Which service is used to send and receive messages instantly?", a: "chat" },
+    { q: "Which service is used to watch videos online?", a: "youtube" },
+    { q: "Which service is used to find information on the web?", a: "search engine" },
+    { q: "Which service is used for voice and video calls over the Internet?", a: "voip" },
+
+    // Safety
+    { q: "Should you share your password with others? (yes/no)", a: "no" },
+    { q: "What should you not click on in emails from strangers?", a: "links" },
+    { q: "What do we call harmful programs on the Internet?", a: "virus" },
+    { q: "What should you install on your computer for protection?", a: "antivirus" },
+
+    // Extra
+    { q: "Name one social networking site.", a: "facebook" },
+    { q: "What is the full form of ISP?", a: "internet service provider" },
+    { q: "Which device is needed to connect to the Internet?", a: "modem" },
+    { q: "What does 'e' stand for in e-mail?", a: "electronic" }
+  ];
+
+    // Game state
+    const boardSize = 3;
+    const board = document.querySelector(".board");
+    const cells = [];
+    const cellData = new Array(boardSize * boardSize).fill(null);
+    const disabledCells = new Set();
+
+    let currentTurn = "user";
+    let gameOver = false;
+    let correctAnswers = 0;
+    let wrongAnswers = 0;
+
+    // Modal elements
+    const modal = document.getElementById("modal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDesc = document.getElementById("modalDesc");
+    const answerInput = document.getElementById("answerInput");
+    const submitAnswerBtn = document.getElementById("submitAnswer");
+    const closeModalBtn = document.getElementById("closeModal");
+    const answerFeedback = document.getElementById("answerFeedback");
+    const statusMessage = document.getElementById("statusMessage");
+    const submitGameBtn = document.getElementById("submitGame");
+    const correctCount = document.getElementById("correctCount");
+    const wrongCount = document.getElementById("wrongCount");
+
+    // Helper functions
+    function getRandomQuestion() {
+      return questionsPool[Math.floor(Math.random() * questionsPool.length)];
+    }
+
+    function updateScore() {
+      correctCount.textContent = correctAnswers;
+      wrongCount.textContent = wrongAnswers;
+    }
+
+    function normalizeAnswer(answer) {
+      return answer.toLowerCase().trim();
+    }
+
+    // Store questions for each cell
+    const cellQuestions = new Array(boardSize * boardSize).fill(null);
+
+    // Create board cells
+    function createBoard() {
+      for (let i = 0; i < boardSize * boardSize; i++) {
+        const cell = document.createElement("div");
+        cell.classList.add("cell");
+        cell.setAttribute("role", "gridcell");
+        cell.setAttribute("tabindex", "0");
+        cell.dataset.index = i;
+
+        const tooltip = document.createElement("span");
+        tooltip.classList.add("tooltip");
+        tooltip.textContent = "";
+        cell.appendChild(tooltip);
+
+        // Preview questions on hover/focus
+        cell.addEventListener("mouseenter", () => {
+          if (gameOver || disabledCells.has(i) || cellData[i] !== null) {
+            tooltip.textContent = "";
+            return;
+          }
+          const question = getRandomQuestion();
+          cellQuestions[i] = question;
+          tooltip.textContent = question.q;
+        });
+
+        cell.addEventListener("focus", () => {
+          if (gameOver || disabledCells.has(i) || cellData[i] !== null) {
+            tooltip.textContent = "";
+            return;
+          }
+          const question = getRandomQuestion();
+          cellQuestions[i] = question;
+          tooltip.textContent = question.q;
+        });
+
+        cell.addEventListener("mouseleave", () => {
+          tooltip.textContent = "";
+        });
+        
+        cell.addEventListener("blur", () => {
+          tooltip.textContent = "";
+        });
+
+        // Click to answer question
+        cell.addEventListener("click", () => {
+          if (gameOver || currentTurn !== "user") return;
+          if (disabledCells.has(i) || cellData[i] !== null) return;
+
+          const qObj = cellQuestions[i];
+          if (!qObj) {
+            cellQuestions[i] = getRandomQuestion();
+          }
+          openModal(i);
+        });
+
+        cells.push(cell);
+        board.appendChild(cell);
+      }
+    }
+
+    // Modal functions
+    function openModal(cellIndex) {
+      if (gameOver) return;
+      modal.classList.add("active");
+      answerInput.value = "";
+      answerFeedback.textContent = "";
+      modalDesc.textContent = cellQuestions[cellIndex].q;
+      modal.dataset.cellIndex = cellIndex;
+      answerInput.focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove("active");
+      modal.dataset.cellIndex = "";
+      answerFeedback.textContent = "";
+    }
+
+    // Win checking functions
+    function checkWin(player) {
+      const lines = [
+        [0, 1, 2], [3, 4, 5], [6, 7, 8], // Rows
+        [0, 3, 6], [1, 4, 7], [2, 5, 8], // Columns
+        [0, 4, 8], [2, 4, 6]              // Diagonals
+      ];
+      return lines.some(line => line.every(idx => cellData[idx] === player));
+    }
+
+    function checkDraw() {
+      return (
+        cellData.every(cell => cell !== null) ||
+        cellData.filter((c, i) => c === null && !disabledCells.has(i)).length === 0
+      );
+    }
+
+    // Computer move
+    function computerMove() {
+      if (gameOver) return;
+      const emptyIndices = [];
+      for (let i = 0; i < cellData.length; i++) {
+        if (cellData[i] === null && !disabledCells.has(i)) {
+          emptyIndices.push(i);
+        }
+      }
+      if (emptyIndices.length === 0) return;
+      
+      const choice = emptyIndices[Math.floor(Math.random() * emptyIndices.length)];
+      cellData[choice] = "O";
+      updateCellUI(choice, "O");
+      statusMessage.textContent = "Computer played! Your turn now.";
+
+      if (checkWin("O")) {
+        gameOver = true;
+        statusMessage.textContent = "Computer wins! 🤖 Better luck next time!";
+        submitGameBtn.disabled = false;
+        return;
+      }
+      if (checkDraw()) {
+        gameOver = true;
+        statusMessage.textContent = "Game ended in a draw! 🤝";
+        submitGameBtn.disabled = false;
+        return;
+      }
+
+      currentTurn = "user";
+      statusMessage.textContent = "Your turn! Hover over a cell to see a question.";
+    }
+
+    // Update cell UI
+    function updateCellUI(index, mark) {
+      if (!cells[index]) return;
+      cells[index].textContent = mark;
+      cells[index].classList.add("disabled");
+      cells[index].style.cursor = "default";
+    }
+
+    // Answer submission
+    submitAnswerBtn.addEventListener("click", () => {
+      const index = parseInt(modal.dataset.cellIndex);
+      if (isNaN(index)) return;
+
+      const userAnswer = normalizeAnswer(answerInput.value);
+      if (!userAnswer) {
+        answerFeedback.style.color = "#f87171";
+        answerFeedback.textContent = "Please enter an answer.";
+        return;
+      }
+
+      const correctAnswer = normalizeAnswer(cellQuestions[index].a);
+
+      if (userAnswer === correctAnswer) {
+        correctAnswers++;
+        updateScore();
+        answerFeedback.style.color = "#34d399";
+        answerFeedback.textContent = "Excellent! That's correct! 🎉";
+        
+        cellData[index] = "X";
+        updateCellUI(index, "X");
+        closeModal();
+        currentTurn = "computer";
+
+        if (checkWin("X")) {
+          gameOver = true;
+          statusMessage.textContent = "Congratulations! You won! 🏆 Great job!";
+          submitGameBtn.disabled = false;
+          return;
+        }
+
+        if (checkDraw()) {
+          gameOver = true;
+          statusMessage.textContent = "Game ended in a draw! 🤝";
+          submitGameBtn.disabled = false;
+          return;
+        }
+
+        setTimeout(() => {
+          computerMove();
+        }, 1000);
+      } else {
+        wrongAnswers++;
+        updateScore();
+        answerFeedback.style.color = "#f87171";
+        answerFeedback.textContent = `Wrong! The correct answer was: ${cellQuestions[index].a}`;
+        
+        disabledCells.add(index);
+        cells[index].classList.add("disabled");
+        cells[index].style.cursor = "not-allowed";
+        
+        setTimeout(() => {
+          closeModal();
+          statusMessage.textContent = "Try another cell! Study materials more carefully.";
+        }, 2000);
+      }
+    });
+
+    closeModalBtn.addEventListener("click", closeModal);
+
+    // Keyboard support
+    answerInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        submitAnswerBtn.click();
+      } else if (e.key === "Escape") {
+        closeModalBtn.click();
+      }
+    });
+
+    // Submit game
+    submitGameBtn.addEventListener("click", () => {
+      alert(`Game Complete!\nCorrect Answers: ${correctAnswers}\nWrong Answers: ${wrongAnswers}\n\nRedirecting to dashboard...`);
+      // In a real app, you'd save the results and redirect
+      // window.location.href = "/student-dashboard.html";
+    });
+
+    // Initialize game
+    function initGame() {
+      board.innerHTML = "";
+      cells.length = 0;
+      cellQuestions.fill(null);
+      disabledCells.clear();
+      cellData.fill(null);
+      gameOver = false;
+      currentTurn = "user";
+      correctAnswers = 0;
+      wrongAnswers = 0;
+      updateScore();
+      submitGameBtn.disabled = true;
+      statusMessage.textContent = "Your turn! Hover over a cell to preview a question.";
+      createBoard();
+    }
+
+    // Start the game
+    initGame();
+  </script>
+</body>
+</html>

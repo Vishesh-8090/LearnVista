@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnVista - Smart Education Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        /* Navigation Bar */
+        .navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  background-color: #000;
+  border-bottom: 1px solid #333;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #4db5ff;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 18px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.nav-links a:hover {
+  background: #1a1a2e;
+  color: #fff;
+}
+
+.nav-links a.active {
+  background: #0d47a1;
+  color: #fff;
+  font-weight: 600;
+}
+
+.auth-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.auth-buttons button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.login-btn {
+  padding: 0.5rem 1.5rem;
+  border: 1px solid #4a9eff;
+  background: transparent;
+  color: #4a9eff;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: all 0.3s ease;background-color: #4db5ff;
+  color: #000;
+}
+
+.register-btn {
+  background-color: #0d47a1;
+  color: #fff;
+}
+
+.login-btn:hover {
+  background: #4a9eff;
+  color: white;
+}
+
+.register-btn:hover {
+  background-color: #08306b;
+}
+        
+        /* Hero Section */
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 60px 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+        
+        .hero-title {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            min-height: 60px;
+            overflow: visible;
+        }
+        
+        .word {
+            display: inline-block;
+            opacity: 0;
+            transform: translateX(-20px);
+            margin-right: 10px;
+            background: linear-gradient(90deg, #ffffff, #4285f4, #ffffff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shine 3s linear infinite;
+        }
+        
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+        
+        .word.visible {
+            opacity: 1;
+            transform: translateX(0);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .hero-subtitle {
+            font-size: 20px;
+            margin-bottom: 40px;
+            color: #ccc;
+            line-height: 1.5;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: #4285f4;
+            color: #fff;
+        }
+        
+        .btn-primary:hover {
+            background-color: #3367d6;
+        }
+        
+        .btn-secondary {
+            background-color: #000;
+            color: #aaa;
+            border: 1px solid #333;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #111;
+            color: #fff;
+        }
+        
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            max-width: 500px;
+        }
+        
+        .classroom-illustration {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        
+        /* About Section */
+        .about {
+            padding: 60px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .about-title {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+        
+        .about-description {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #ccc;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Connect Section */
+        .connect {
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid #333;
+            margin-top: 40px;
+        }
+        
+        .connect-title {
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .social-icon {
+            font-size: 24px;
+            color: #fff;
+            transition: color 0.3s;
+        }
+        
+        .social-icon:hover {
+            color: #4285f4;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-content {
+                margin-bottom: 40px;
+            }
+            
+            .hero-image {
+                margin-top: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 15px;
+            }
+            
+            .nav-links {
+                margin: 15px 0;
+            }
+            
+            .auth-buttons {
+                margin-top: 15px;
+            }
+            
+            .hero-title {
+                font-size: 36px;
+            }
+            
+            .hero-subtitle {
+                font-size: 18px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+   <h2>Learn<span style="color:#fff;">Vista</span></h2>
+
+  <ul class="nav-links">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact Us</a></li>
+  </ul>
+
+  <div class="auth-buttons">
+    <a href="login/index.html"><button class="login-btn">Login</button></a>
+    <a href="Registerr/index.html"><button class="register-btn">Register</button></a>
+  </div>
+</nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title" id="mainTitle">
+                <span class="word">Don't</span>
+                <span class="word">Study</span>
+                <span class="word">Hard,</span>
+                <span class="word">Study</span>
+                <span class="word">Smart!</span>
+            </h1>
+            <p class="hero-subtitle">Interactive lessons for Classes 6–12 in English, Hindi & Odia</p>
+            <div class="hero-buttons">
+                <a href="Student_Dashboard/index.html" target="_blank"><button class="btn btn-primary" id="startLearning">Start Learning</button></a>
+                <button class="btn btn-secondary" id="exploreUs">Explore Us</button>
+                <a href="Teacher dasboard/index.html" target="_blank"><button class="btn btn-primary" id="startLearning">For Teachers</button></a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://z-cdn-media.chatglm.cn/files/04ce3eba-96c5-4dbe-970a-20d772b5f9d4_opeingimg.jpeg?auth_key=1789192634-6f8493d6e59b46b98598b8cf8ba14e1c-0-4cb759dcd38a0cb2afef051a1285c429" alt="Students collaborating in a bright learning space" class="classroom-illustration">
+        </div>
+    </section>
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2 class="about-title">About Our Platform</h2>
+        <p class="about-description">
+            LearnVista is an innovative learning platform designed to revolutionize the way students study. 
+            We provide interactive lessons, personalized learning paths, and comprehensive study materials 
+            for students in Classes 6–12 across multiple subjects and languages. Our platform combines 
+            cutting-edge technology with proven teaching methodologies to make learning engaging, effective, and enjoyable.
+        </p>
+    </section>
+    <!-- Connect Section -->
+    <section class="connect" id="contact">
+        <h2 class="connect-title">Connect With Us</h2>
+        <div class="social-icons">
+            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+        </div>
+    </section>
+    <script>
+        // Add smooth scrolling to navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        // Add click handlers for buttons
+        document.getElementById('startLearning').addEventListener('click', function() {
+            alert('Redirecting to learning portal...');
+            // In a real application, this would redirect to the learning portal
+            // window.location.href = '/learning';
+        });
+        document.getElementById('exploreUs').addEventListener('click', function() {
+            document.getElementById('about').scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+        // Add click handlers for login and register buttons
+        document.querySelector('.login-btn').addEventListener('click', function() {
+            alert('Redirecting to login page...');
+            // In a real application, this would redirect to the login page
+            // window.location.href = '/login';
+        });
+        document.querySelector('.register-btn').addEventListener('click', function() {
+            alert('Redirecting to registration page...');
+            // In a real application, this would redirect to the registration page
+            // window.location.href = '/register';
+        });
+        // Add click handlers for social media icons
+        document.querySelectorAll('.social-icon').forEach(icon => {
+            icon.addEventListener('click', function(e) {
+                e.preventDefault();
+                const platform = this.querySelector('i').classList[1].split('-')[1];
+                alert(`Redirecting to our ${platform} page...`);
+                // In a real application, this would redirect to the respective social media page
+            });
+        });
+        // Animate title words one by one immediately when page loads
+        window.addEventListener('load', function() {
+            const words = document.querySelectorAll('.word');
+            words.forEach((word, index) => {
+                setTimeout(() => {
+                    word.classList.add('visible');
+                }, index * 500); // Each word appears 500ms after the previous one
+            });
+        });
+    </script>
+</body>
+</html>

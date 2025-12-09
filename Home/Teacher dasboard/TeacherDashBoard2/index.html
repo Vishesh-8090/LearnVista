@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>LearnVista - Teacher Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">LearnVista</div>
+        <nav class="nav-links">
+            <!-- Navigation links -->
+            <a href="#" id="home-link">Home</a>
+            <a href="#" id="dashboard-link">Dashboard</a>
+            <a href="#" id="students-link">Students</a>
+            <a href="#" id="analytics-link">Analytics</a>
+            <a href="#" id="logout-link">Logout</a>
+        </nav>
+        <div class="profile-circle" title="Profile">T</div>
+    </header>
+
+    <main class="container">
+        <section class="header-section">
+            <h1 data-i18n="mathematics_grade">Mathematics Grade 8</h1>
+            <p data-i18n="semester_info">Teacher Dashboard • Spring Semester 2025</p>
+        </section>
+
+        <section class="metrics">
+            <div class="metric-card">
+                <h3 data-i18n="class_avg">Class Average</h3>
+                <p>76%</p>
+            </div>
+            <div class="metric-card">
+                <h3 data-i18n="quizzes_completed">Quizzes Completed</h3>
+                <p>156</p>
+            </div>
+            <div class="metric-card">
+                <h3 data-i18n="student_participation">Student Participation</h3>
+                <p>92%</p>
+            </div>
+            <button class="assign-new-quiz" data-i18n="assign_new_quiz">+ Assign New Quiz</button>
+
+        </section>
+
+        <section class="student-breakdown">
+            <h2 data-i18n="student_breakdown">Student Breakdown</h2>
+            <input type="text" id="search-input" placeholder="Search student..." onkeyup="searchStudent()" data-i18n-placeholder="search_placeholder"/>
+            <table>
+                <thead>
+                    <tr>
+                        <th data-i18n="student_name">Student Name</th>
+                        <th data-i18n="quizzes_taken">Quizzes Taken</th>
+                        <th data-i18n="average_score">Average Score</th>
+                        <th data-i18n="status">Status</th>
+                    </tr>
+                </thead>
+                <tbody id="student-table-body">
+                    <!-- Student rows inserted by JavaScript -->
+                </tbody>
+            </table>
+        </section>
+
+        <section class="insights-activity">
+            <div class="class-insights">
+                <h3 data-i18n="class_insights">Class Insights</h3>
+                <ul>
+                    <li><strong data-i18n="struggling_area">Struggling Area:</strong> <span data-i18n="geometry">Most students are struggling in Geometry</span></li>
+                    <li><strong data-i18n="attention_needed">Attention Needed:</strong> <span data-i18n="attention_desc">3 students haven't completed the latest quiz</span></li>
+                    <li><strong data-i18n="strong_area">Strong Area:</strong> <span data-i18n="basic_algebra">Class excels in Basic Algebra</span></li>
+                </ul>
+            </div>
+            <div class="recent-activity">
+                <h3 data-i18n="recent_activity">Recent Activity</h3>
+                <ul id="recent-list">
+                    <!-- Recent activity populated by JavaScript -->
+                </ul>
+            </div>
+        </section>
+
+        <section class="topic-performance">
+            <h3 data-i18n="topic_wise">Topic-wise Performance</h3>
+            <div class="topics">
+                <div class="topic-card"><span data-i18n="basic_algebra">Basic Algebra</span><p>85%</p></div>
+                <div class="topic-card"><span data-i18n="geometry">Geometry</span><p>62%</p></div>
+                <div class="topic-card"><span data-i18n="fractions">Fractions</span><p>78%</p></div>
+                <div class="topic-card"><span data-i18n="decimals">Decimals</span><p>70%</p></div>
+                <div class="topic-card"><span data-i18n="statistics">Statistics</span><p>89%</p></div>
+            </div>
+        </section>
+
+        <section class="language-switcher">
+            <button onclick="changeLanguage('en')">English</button>
+            <button onclick="changeLanguage('hi')">हिंदी</button>
+            <button onclick="changeLanguage('or')">ଓଡ଼ିଆ</button>
+        </section>
+        <section class="upload-content">
+        <h3 data-i18n="upload_content">Upload Video Lectures & Notes</h3>
+        <form id="upload-form">
+        <div class="form-group">
+            <label for="video-url" data-i18n="video_url">Video URL</label>
+            <input type="text" id="video-url" placeholder="https://example.com/video.mp4" data-i18n-placeholder="video_url_placeholder"/>
+        </div>
+        <div class="form-group">
+            <label for="notes-file" data-i18n="notes_file">Upload Notes</label>
+            <input type="file" id="notes-file" accept=".pdf,.docx,.txt"/>
+        </div>
+        <button type="submit" data-i18n="upload_button">Upload</button>
+        </form>
+        <div id="upload-preview">
+        <h4 data-i18n="preview">Preview</h4>
+        <div id="video-preview"></div>
+        <div id="notes-preview"></div>
+         </div>
+        </section>
+
+    </main>
+    <!-- Assign New Quiz Modal -->
+<div id="assign-quiz-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h3 data-i18n="assign_new_quiz">Assign New Quiz</h3>
+        <form id="assign-quiz-form">
+            <div class="form-group">
+                <label for="quiz-title" data-i18n="quiz_title">Quiz Title</label>
+                <input type="text" id="quiz-title" placeholder="Enter quiz title" required>
+            </div>
+            <div class="form-group">
+                <label for="quiz-desc" data-i18n="quiz_desc">Description</label>
+                <textarea id="quiz-desc" placeholder="Enter description" rows="4" required></textarea>
+            </div>
+            <button type="submit" data-i18n="submit_quiz">Assign Quiz</button>
+        </form>
+    </div>
+</div>
+
+
+    <!-- Include i18next from CDN -->
+    <script src="https://unpkg.com/i18next@23.4.6/i18next.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

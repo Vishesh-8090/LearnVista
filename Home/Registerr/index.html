@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account - EduLearn</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">
+      <i data-lucide="book-open" class="icon"></i>
+      <span>LearnVista</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="../OpeningPage.html">Home</a></li>
+      <li><a href="../OpeningPage.html">About</a></li>
+      <li><a href="../OpeningPage.html">Contact Us</a></li>
+    </ul>
+    <div class="nav-buttons">
+      <a href="../login/index.html" class="btn-outline">Login</a>
+    </div>
+
+  </nav>
+
+  <!-- Main Content -->
+  <div class="main-container">
+    <!-- Registration Form -->
+    <div class="form-section">
+      <div class="form-header">
+        <h1>Create Your Account</h1>
+        <p>Start your smart learning journey today</p>
+      </div>
+
+      <div class="success-message" id="successMessage">
+        Account created successfully! Welcome to LearnVista.
+      </div>
+
+      <form id="registrationForm">
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+          <div class="error-message" id="fullNameError"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+          <div class="error-message" id="emailError"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Create a password" required>
+          <div class="error-message" id="passwordError"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password"
+            required>
+          <div class="error-message" id="confirmPasswordError"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="class">Select Class</label>
+          <select id="class" name="class" required>
+            <option value="">Select your class</option>
+            <option value="grade-1">Grade 1</option>
+            <option value="grade-2">Grade 2</option>
+            <option value="grade-3">Grade 3</option>
+            <option value="grade-4">Grade 4</option>
+            <option value="grade-5">Grade 5</option>
+            <option value="grade-6">Grade 6</option>
+            <option value="grade-7">Grade 7</option>
+            <option value="grade-8">Grade 8</option>
+            <option value="grade-9">Grade 9</option>
+            <option value="grade-10">Grade 10</option>
+            <option value="grade-11">Grade 11</option>
+            <option value="grade-12">Grade 12</option>
+          </select>
+          <div class="error-message" id="classError"></div>
+        </div>
+
+        <button type="submit" class="create-btn" id="createBtn">Create Account</button>
+      </form>
+
+      <div class="login-link">
+        Already have an account? <a href="#login">Login here</a>
+      </div>
+    </div>
+
+    <!-- Illustration -->
+    <div class="illustration-section">
+      <div class="illustration-card">
+        <img src="Images/sidepic.jpeg" alt="Students learning together in classroom" class="illustration-image">
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    lucide.createIcons(); 
+  </script>
+</body>
+
+</html>
